@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title th:text="${pageTitle}"></title>
+</head>
+<body>
+
+<div class="container form-container">
+    <header class="page-header">
+        <div>
+            <h1 th:text="${pageTitle}"></h1>
+            <p> Enter Person's information.</p>
+
+        </div>
+        <a class="btn" th:href="@{/persons}">Back</a>
+    </header>
+
+<section class="panel">
+    <form th:action="${isEdit} ? @{/persons/{id}(id=${personId})}: @{/persons}"
+          th:method="post"
+          th:object="${personDto}">
+        <input th:if="${isEdit}" type="hidden" name="_method" value="PUT">
+        <div class="field">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="name" th:field="*{name}">
+            <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+
+        <div class="field">
+            <label for="family">Family:</label>
+            <input type="text" id="family" name="family" placeholder="family" th:field="*{family}">
+            <div class="error" th:if="${#fields.hasErrors('family')}" th:errors="*{family}"></div>
+        </div>
+        <div class="field">
+            <label for="birth_date">Birth Date:</label>
+            <input type="date" name="birthDate" id="birth_date" placeholder="birth_date" th:field="*{birthDate}">
+            <div class="error" th:if="${#fields.hasErrors('birthDate')}" th:errors="*{birthDate}"></div>
+        </div>
+
+
+        <div class="field">
+            <label for="marriage_status">Marriage Status:</label>
+            <select name="marriageStatus" id="marriage_status" th:field="*{marriageStatus}">
+                <option value="">Choose</option>
+                <option th:each="status : ${marriageStatus}" th:value="${status}"
+                        th:text="${status.name() == 'SINGLE' ? 'single' :'married'}">
+                </option>
+            </select>
+            <div class="error" th:if="${#fields.hasErrors('marriageStatus')}" th:errors="*{marriageStatus}"></div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn primary"> Save</button>
+            <a class="btn" th:href="@{/persons}">Cancel</a>
+        </div>
+
+    </form>
+</section>
+
+</div>
+</body>
+</html>

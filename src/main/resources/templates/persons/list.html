@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Person List</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <header class="page-header">
+        <div>
+            <h1>Person Management</h1>
+            <p>Person Management Page</p>
+        </div>
+        <a class="btn primary" th:href="@{/persons/new}">Create New Person</a>
+
+    </header>
+
+    <div class="alert success"
+         th:if="${successMessage}"
+         th:text="${successMessage}"
+    ></div>
+
+    <section class="panel">
+        <div class="panel-header">
+            <h2>Person List</h2>
+            <span class="counter" th:text="${persons.size()} + ' persons'"></span>
+        </div>
+
+        <div class="empty-state"
+             th:if="${persons.isEmpty()}">
+            <h3> no person has been created</h3>
+            <a th:href="@{/persons/new}">
+                create first person
+            </a>
+        </div>
+        <div class="table-wrapper"
+             th:if="${!persons.isEmpty()}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Name</th>
+                    <th>Family</th>
+                    <th>BirthDate</th>
+                    <th>MarriageStatus</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody >
+                <tr th:each="person: ${persons}">
+                    <td th:text="${person.getId()}"></td>
+
+                    <td th:text="${person.getName()}"></td>
+
+                    <td th:text="${person.getFamily()}"></td>
+
+                    <td th:text="${person.getBirthDate()}"></td>
+
+                    <td>
+                        <span class="status"
+                              th:text="${person.marriageStatus == T(com.mftplus.springboot07.entity.MarriageStatus).SINGLE ? 'single' : 'married'}"></span>
+                    </td>
+
+                    <td class="actions">
+                        <a class="btn small" th:href="@{/persons/{id}/edit(id=${person.getId()})}">
+                            Edit
+                        </a>
+
+                        <a class="btn small danger" th:href="@{/persons/{id}/delete(id=${person.getId()})}">
+                            Delete
+                        </a>
+
+<!--                        <form class="inline-form"-->
+<!--                              method="post"-->
+<!--                              th:action="@{/persons/{id}/delete(id=${person.getId()})}">-->
+<!--                            <input type="hidden" name="_method" value="DELETE">-->
+
+<!--                            <button type="submit" class="btn small danger"> Delete</button>-->
+<!--                        </form>-->
+                    </td>
+                </tr>
+
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+</div>
+
+</body>
+</html>

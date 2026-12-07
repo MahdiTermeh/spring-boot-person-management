@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: springBoot07
+
+  profiles:
+    default: dev
+
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/mftstore
+    username: root
+    password: root123
+
+  thymeleaf:
+    cache: true
+    suffix: .html
+    mode: HTML
+    prefix: classpath:/templates/
+    encoding: UTF-8
+
+
+
+

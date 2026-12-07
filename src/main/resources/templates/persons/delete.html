@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Delete Page</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="container">
+    <section class="panel">
+        <form  method="post"  th:action="@{/persons/{id}(id=${person.getId()})}">
+            <input type="hidden" name="_method" value="DELETE">
+            <button type="submit" class="btn danger">
+                Confirm Delete
+            </button>
+            <a th:href="@{/persons}">Cancel</a>
+        </form>
+
+    </section>
+
+</div>
+
+</body>
+</html>
